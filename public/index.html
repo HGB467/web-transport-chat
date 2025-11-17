@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebTransport Chat</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="roomsPage" class="page active">
+      <div class="brand">
+        <div class="brand-mark">WT</div>
+        <div>
+          <p class="brand-title">WebTransport Chat</p>
+          <span class="brand-caption">Realtime Rooms</span>
+        </div>
+      </div>
+      <div class="rooms-header">
+        <h1>Rooms</h1>
+        <p>Jump into an existing room or spin up a fresh one.</p>
+      </div>
+      <div id="roomsList" class="rooms-list"></div>
+      <div class="rooms-footer">
+        <button id="createRoomBtn" class="primary-btn full-width">+ Create Room</button>
+      </div>
+    </aside>
+
+    <section id="chatPage" class="page">
+      <header class="chat-header">
+        <button id="backBtn" class="back-btn" aria-label="Back to rooms">
+          <span>←</span>
+        </button>
+        <div class="chat-room">
+          <p id="roomLabel" class="room-label hidden">Now chatting in</p>
+          <h2 id="roomTitle">Select a Room</h2>
+        </div>
+        <button id="shareBtn" class="share-btn hidden" type="button">Share Link</button>
+      </header>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">💬</div>
+        <h3>Welcome to WebTransport Chat</h3>
+        <p>Select a room from the sidebar or create one to get started.</p>
+        <button id="emptyCreateBtn" class="primary-btn" type="button">Create Room</button>
+      </div>
+
+      <div id="chat" class="chat-box hidden"></div>
+
+      <form id="sendForm" class="chat-form">
+        <input id="msgInput" placeholder="Type your message..." />
+        <button type="submit" class="send-btn">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="createRoomModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close="modal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <h3>Create a Room</h3>
+      <p>Name your new space so others can join.</p>
+      <input id="roomNameInput" placeholder="e.g. project-phoenix" />
+      <div class="modal-actions">
+        <button id="cancelCreateBtn" type="button" class="ghost-btn">Cancel</button>
+        <button id="confirmCreateBtn" type="button" class="primary-btn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="usernameModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay" data-close="username-modal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <h3>Choose a username</h3>
+      <p>This name appears with every message you send.</p>
+      <input id="usernameInput" placeholder="e.g. space-cadet" />
+      <div class="modal-actions">
+        <button id="usernameSaveBtn" type="button" class="primary-btn full-width">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="alertToast" class="alert-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./transport.js"></script>
+</body>
+</html>

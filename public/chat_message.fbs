@@ -1,0 +1,8 @@
+namespace Chat;
+
+table Message {
+  username:string;
+  text:string;
+}
+
+root_type Message;
